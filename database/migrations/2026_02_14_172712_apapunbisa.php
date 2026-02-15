@@ -44,8 +44,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
+            $table->string('logo')->nullable();
             $table->string('photo')->nullable();
             $table->string('profession')->nullable();
+            $table->string('description')->nullable();
             $table->text('bio')->nullable();
             $table->integer('years_experience')->nullable();
             $table->boolean('is_featured')->default(false);
@@ -68,6 +70,7 @@ return new class extends Migration
             $table->longText('description')->nullable();
             $table->string('thumbnail')->nullable();
             $table->integer('order')->default(0);
+            $table->integer('price_start_from')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
@@ -129,67 +132,6 @@ return new class extends Migration
             $table->string('photo')->nullable();
             $table->text('message');
             $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | GLOBAL FAQ
-        |--------------------------------------------------------------------------
-        */
-        Schema::create('faqs', function (Blueprint $table) {
-            $table->id();
-            $table->string('question');
-            $table->text('answer');
-            $table->integer('order')->default(0);
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | SERVICE FAQ
-        |--------------------------------------------------------------------------
-        */
-        Schema::create('service_faqs', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('service_id')->constrained()->cascadeOnDelete();
-            $table->string('question');
-            $table->text('answer');
-            $table->integer('order')->default(0);
-            $table->timestamps();
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | TEAM (Internal ApapunBisa)
-        |--------------------------------------------------------------------------
-        */
-        Schema::create('teams', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('position');
-            $table->string('photo')->nullable();
-            $table->text('bio')->nullable();
-            $table->integer('order')->default(0);
-            $table->timestamps();
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | PARTNER APPLICATIONS
-        |--------------------------------------------------------------------------
-        */
-        Schema::create('partner_applications', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email');
-            $table->string('phone');
-            $table->string('profession');
-            $table->text('experience')->nullable();
-            $table->text('message')->nullable();
-            $table->string('status')->default('pending');
-            // pending, approved, rejected
             $table->timestamps();
         });
     }

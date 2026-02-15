@@ -8,49 +8,33 @@ use Illuminate\Support\Str;
 
 class Service extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
+        'category_id',
         'partner_id',
         'name',
         'slug',
-        'category',
         'short_description',
         'description',
-        'price_start_from',
-        'is_featured',
+        'thumbnail',
+        'order',
         'is_active'
     ];
 
-    protected $casts = [
-        'is_featured' => 'boolean',
-        'is_active' => 'boolean',
-    ];
-
-    protected static function boot()
+    public function category()
     {
-        parent::boot();
-
-        static::creating(function ($service) {
-            if (empty($service->slug)) {
-                $service->slug = Str::slug($service->name);
-            }
-        });
+        return $this->belongsTo(Category::class);
     }
 
-    // Relasi ke Partner
     public function partner()
     {
         return $this->belongsTo(Partner::class);
     }
 
-    // 1 Service punya banyak Package
     public function packages()
     {
-        return $this->hasMany(Package::class);
+        return $this->hasMany(ServicePackage::class);
     }
 
-    // 1 Service punya banyak Portfolio
     public function portfolios()
     {
         return $this->hasMany(Portfolio::class);

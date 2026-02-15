@@ -1,162 +1,106 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.landingpage')
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ApapunBisa.id - Company Profile</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#16a34a'
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-</head>
+@section('content')
 
-<body class="bg-gray-50 text-gray-800 scroll-smooth">
-
-    <!-- Navbar -->
-    <header class="fixed w-full bg-white/80 backdrop-blur shadow-sm z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <h1 class="text-2xl font-bold text-primary">ApapunBisa.id</h1>
-            <nav class="hidden md:flex space-x-8 font-medium">
-                <a href="#about" class="hover:text-primary">Tentang</a>
-                <a href="#services" class="hover:text-primary">Layanan</a>
-                <a href="#why" class="hover:text-primary">Keunggulan</a>
-                <a href="#contact" class="hover:text-primary">Kontak</a>
-            </nav>
-            <button id="menuBtn" class="md:hidden text-xl">
-                <i class="fa fa-bars"></i>
-            </button>
-        </div>
-        <div id="mobileMenu" class="hidden md:hidden px-6 pb-4">
-            <a href="#about" class="block py-2">Tentang</a>
-            <a href="#services" class="block py-2">Layanan</a>
-            <a href="#why" class="block py-2">Keunggulan</a>
-            <a href="#contact" class="block py-2">Kontak</a>
-        </div>
-    </header>
-
-    <!-- Hero -->
-    <section
-        class="min-h-screen flex items-center justify-center bg-gradient-to-r from-green-500 to-emerald-600 text-white text-center px-6">
-        <div class="max-w-3xl animate-fadeIn">
-            <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                Semua Kebutuhan Digital & Edukasi Anda
-                <span class="block">Dalam Satu Tempat</span>
+    {{-- HERO --}}
+    <section class="bg-gradient-to-r from-primary to-slate-700 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-24 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                {{ $settings['hero_title'] ?? 'Apapun Bisa, Kami Hubungkan dengan Ahlinya' }}
             </h2>
-            <p class="text-lg md:text-xl mb-8">
-                Website Development, Test TOEFL, Penjualan Laptop, dan berbagai layanan profesional lainnya.
+            <p class="max-w-2xl mx-auto opacity-90 mb-8">
+                {{ $settings['hero_description'] ?? '' }}
             </p>
-            <a href="#services"
-                class="bg-white text-green-600 px-8 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition">
-                Lihat Layanan
+
+            <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '' }}"
+                class="bg-accent px-8 py-3 rounded-lg font-semibold text-white hover:opacity-90 transition">
+                Konsultasi Sekarang
             </a>
         </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="py-20 px-6 max-w-6xl mx-auto text-center">
-        <h3 class="text-3xl font-bold mb-6">Tentang Kami</h3>
-        <p class="text-gray-600 text-lg leading-relaxed">
-            ApapunBisa.id adalah perusahaan yang menyediakan berbagai solusi digital dan edukasi modern.
-            Kami hadir untuk membantu individu, pelajar, dan bisnis berkembang melalui teknologi dan layanan
-            profesional.
-        </p>
-    </section>
+    {{-- SERVICES --}}
+    <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Layanan Kami</h2>
+                <p class="text-gray-500 mt-2">Solusi profesional sesuai kebutuhan Anda</p>
+            </div>
 
-    <!-- Services -->
-    <section id="services" class="py-20 bg-gray-100 px-6">
-        <div class="max-w-7xl mx-auto">
-            <h3 class="text-3xl font-bold text-center mb-12">Layanan Kami</h3>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-2xl shadow hover:shadow-xl transition transform hover:-translate-y-2">
-                    <i class="fa-solid fa-globe text-4xl text-primary mb-4"></i>
-                    <h4 class="text-xl font-semibold mb-3">Pembuatan Website</h4>
-                    <p class="text-gray-600">Website company profile, sekolah, sistem informasi, dan aplikasi berbasis
-                        web.</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow hover:shadow-xl transition transform hover:-translate-y-2">
-                    <i class="fa-solid fa-graduation-cap text-4xl text-primary mb-4"></i>
-                    <h4 class="text-xl font-semibold mb-3">Test TOEFL</h4>
-                    <p class="text-gray-600">Layanan test TOEFL resmi dan simulasi untuk kebutuhan akademik maupun
-                        profesional.</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow hover:shadow-xl transition transform hover:-translate-y-2">
-                    <i class="fa-solid fa-laptop text-4xl text-primary mb-4"></i>
-                    <h4 class="text-xl font-semibold mb-3">Penjualan Laptop</h4>
-                    <p class="text-gray-600">Laptop baru & second berkualitas dengan harga kompetitif dan garansi
-                        terpercaya.</p>
-                </div>
+                @foreach($services as $service)
+                    <div class="bg-white rounded-xl shadow hover:shadow-lg transition p-6">
+                        <h3 class="text-xl font-semibold mb-2">
+                            {{ $service->name }}
+                        </h3>
+
+                        <p class="text-gray-500 text-sm mb-4">
+                            {{ $service->short_description }}
+                        </p>
+
+                        <p class="font-semibold text-accent mb-4">
+                            Mulai dari Rp {{ number_format($service->price_start_from, 0, ',', '.') }}
+                        </p>
+
+                        <a href="https://wa.me/{{ $settings['whatsapp_number'] }}?text=Halo%20ApapunBisa,%20saya%20ingin%20konsultasi%20tentang%20{{ urlencode($service->name) }}"
+                            class="block text-center bg-primary text-white py-2 rounded-lg text-sm hover:opacity-90">
+                            Konsultasi
+                        </a>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <!-- Why Choose Us -->
-    <section id="why" class="py-20 px-6 max-w-6xl mx-auto">
-        <h3 class="text-3xl font-bold text-center mb-12">Kenapa Memilih Kami?</h3>
-        <div class="grid md:grid-cols-3 gap-8 text-center">
-            <div>
-                <h4 class="text-xl font-semibold mb-2">Profesional</h4>
-                <p class="text-gray-600">Tim berpengalaman dan berkompeten di bidangnya.</p>
+    {{-- PORTFOLIO --}}
+    <section id="portfolio" class="bg-gray-100 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Portfolio</h2>
+                <p class="text-gray-500 mt-2">Beberapa project yang telah kami kerjakan</p>
             </div>
-            <div>
-                <h4 class="text-xl font-semibold mb-2">Terpercaya</h4>
-                <p class="text-gray-600">Ratusan klien telah mempercayakan kebutuhan mereka kepada kami.</p>
-            </div>
-            <div>
-                <h4 class="text-xl font-semibold mb-2">Harga Kompetitif</h4>
-                <p class="text-gray-600">Layanan berkualitas dengan harga yang bersaing.</p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                @foreach($portfolios as $portfolio)
+                    <div class="bg-white rounded-xl shadow overflow-hidden">
+                        <img src="{{ asset('storage/' . $portfolio->image) }}" class="w-full h-48 object-cover">
+
+                        <div class="p-5">
+                            <h3 class="font-semibold mb-2">{{ $portfolio->title }}</h3>
+                            <p class="text-sm text-gray-500">
+                                {{ $portfolio->description }}
+                            </p>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="py-20 bg-green-600 text-white text-center px-6">
-        <h3 class="text-3xl font-bold mb-6">Hubungi Kami</h3>
-        <p class="mb-6">Siap membantu kebutuhan Anda kapan saja.</p>
-        <div class="flex justify-center gap-6 text-2xl">
-            <a href="#" class="hover:scale-110 transition"><i class="fab fa-whatsapp"></i></a>
-            <a href="#" class="hover:scale-110 transition"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="hover:scale-110 transition"><i class="fa fa-envelope"></i></a>
+    {{-- ABOUT --}}
+    <section id="about" class="py-20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">Tentang Kami</h2>
+            <p class="text-gray-600 leading-relaxed">
+                ApapunBisa.id adalah platform yang menghubungkan klien dengan para ahli di bidang media,
+                teknologi, pelatihan, dan konsultasi. Kami memastikan setiap kebutuhan Anda ditangani
+                oleh partner profesional terpercaya.
+            </p>
         </div>
-        <p class="mt-8 text-sm opacity-80">© 2026 ApapunBisa.id - All Rights Reserved</p>
     </section>
 
-    <script>
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
+    {{-- CTA --}}
+    <section id="contact" class="bg-primary text-white py-20 text-center">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-6">
+                Siap Memulai Project Anda?
+            </h2>
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    </script>
+            <a href="https://wa.me/{{ $settings['whatsapp_number'] }}"
+                class="bg-accent px-8 py-3 rounded-lg font-semibold hover:opacity-90">
+                Hubungi Kami Sekarang
+            </a>
+        </div>
+    </section>
 
-    <style>
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fadeIn {
-            animation: fadeIn 1s ease-out;
-        }
-    </style>
-
-</body>
-
-</html>
+@endsection
